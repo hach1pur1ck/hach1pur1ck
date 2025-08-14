@@ -1,0 +1,55 @@
+news_signal_engine/
+│
+├── config/                     # Конфигурация
+│   ├── settings.py             # Настройки (токены, API-ключи)
+│   └── celery_config.py        # Конфиг Celery
+│
+├── ingestion/                  # Парсинг новостей
+│   ├── rss_parser.py           # Парсинг RSS Investing.com
+│   ├── news_processor.py       # Фильтрация, извлечение сущностей
+│   └── nlp_analyzer.py         # NER, классификация важности
+│
+├── data/                       # Работа с рыночными данными
+│   ├── market_data.py          # Загрузка данных с API (Binance, Alpha Vantage и др.)
+│   ├── cache.py                # Кеширование через Redis
+│   └── data_validator.py       # Проверка качества данных
+│
+├── analysis/                   # Технический анализ
+│   ├── technical_analysis.py   # RSI, MACD, уровни и т.д.
+│   ├── pattern_detector.py     # Поиск паттернов (Doji, Engulfing и др.)
+│   └── chart_generator.py      # Генерация изображений графиков (mplfinance)
+│
+├── signal/                     # Генерация сигналов
+│   ├── signal_generator.py     # Логика формирования BUY/SELL
+│   ├── confidence_scoring.py   # Расчёт уверенности (0–1)
+│   └── risk_manager.py         # Фильтрация слабых сигналов
+│
+├── notification/               # Отправка уведомлений
+│   ├── telegram_bot.py         # Отправка в Telegram
+│   ├── email_sender.py         # Отправка на Email
+│   └── webhook_sender.py       # Отправка в Webhook (для роботов)
+│
+├── dashboard/                  # Веб-интерфейс (опционально)
+│   ├── app.py                  # Flask или Streamlit
+│   └── templates/              # HTML-шаблоны (если Flask)
+│
+├── models/                     # ORM-модели
+│   └── database.py             # SQLAlchemy + PostgreSQL
+│
+├── tasks/                      # Фоновые задачи (Celery)
+│   └── background_tasks.py     # Опрос RSS, анализ, отправка
+│
+├── utils/                      # Вспомогательные функции
+│   ├── logger.py               # Настройка логирования
+│   └── helpers.py              # Общие утилиты
+│
+├── tests/                      # Тесты
+│   ├── test_rss.py
+│   ├── test_ta.py
+│   └── test_signals.py
+│
+├── .env                        # Переменные окружения (токены, пароли)
+├── requirements.txt            # Зависимости
+├── celery_app.py               # Инициализация Celery
+├── main.py                     # Точка входа (запуск планировщика)
+└── README.md                   # Документация

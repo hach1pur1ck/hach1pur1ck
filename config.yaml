@@ -1,0 +1,49 @@
+app:
+  name: "NewsSignal Engine"
+  version: "1.0.0"
+  debug: true
+
+rss:
+  urls:
+    - "https://ru.investing.com/rss/news.rss"
+    - "https://ru.investing.com/rss/economic-calendar.rss"
+  update_interval: 300  # секунды
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "news_signal_db"
+  user: "postgres"
+  password: "password"
+
+redis:
+  host: "localhost"
+  port: 6379
+  db: 0
+
+telegram:
+  bot_token: "YOUR_TELEGRAM_BOT_TOKEN"
+  chat_id: "YOUR_CHAT_ID"
+
+market:
+  sources:
+    - "yahoo_finance"
+    - "binance"
+    - "alpha_vantage"
+  default_timeframe: "4h"
+  cache_ttl: 3600
+
+nlp:
+  model: "ru_core_news_sm"
+  confidence_threshold: 0.7
+
+ta:
+  indicators:
+    - "rsi"
+    - "macd"
+    - "bollinger_bands"
+    - "stochastic"
+  patterns:
+    - "doji"
+    - "hammer"
+    - "engulfing"
